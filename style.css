@@ -1,0 +1,179 @@
+/* --- الإعدادات العامة --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sidebar-bg: #2c3e50;
+    --main-bg: #dbe2e8; /* خلفية رمادية فاتحة لتمييز الأوراق */
+    --page-bg: #ffffff;
+    --text-color: #212529;
+    --title-box-border: #e67e22;
+    --border-color: #ced4da;
+}
+
+body {
+    font-family: 'Amiri', serif;
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    direction: rtl;
+}
+
+.app-container {
+    display: flex;
+}
+
+/* --- القائمة الجانبية --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--sidebar-bg);
+    color: #ecf0f1;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 25px;
+    overflow-y: auto;
+    border-left: 1px solid #4a6278;
+}
+.sidebar h3 { text-align: center; margin-bottom: 30px; font-size: 24px; }
+.sidebar ul { list-style: none; }
+.sidebar ul li a { display: block; padding: 12px 20px; color: #ecf0f1; text-decoration: none; border-radius: 6px; transition: background-color 0.2s; font-size: 17px; margin-bottom: 5px; }
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: #34495e;
+}
+/* --- المحتوى الرئيسي (حامل الأوراق) --- */
+.research-content {
+    flex-grow: 1;
+    margin-right: 280px;
+    padding: 40px 0;
+}
+
+/* --- تصميم ورقة البحث (A4) --- */
+/* --- تصميم ورقة البحث (A4) --- */
+/* --- تصميم ورقة البحث (A4) --- */
+.page {
+    background-color: var(--page-bg);
+    width: 21cm;
+    min-height: 29.7cm; /* <-- هذا هو السطر الذي يسبب المشكلة */
+    padding: 2.5cm 2cm;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid #ccc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+/* --- تنسيق النصوص داخل الورقة --- */
+.page h1 { font-size: 32px; font-weight: bold; }
+.page h2 { font-size: 24px; font-weight: bold; padding-bottom: 12px; margin-bottom: 25px; border-bottom: 1px solid var(--border-color); }
+.page h3 { font-size: 20px; font-weight: bold; margin-top: 30px; margin-bottom: 15px; }
+.page p { font-size: 18px; line-height: 1.9; text-align: right; margin-bottom: 15px; overflow-wrap: break-word; } /* منع النص من الخروج */
+
+/* --- تنسيق خاص بصفحة الغلاف --- */
+#page-1 { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.cover-header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.logo-placeholder { width: 100px; height: 100px; border: 2px dashed var(--border-color); display: flex; justify-content: center; align-items: center; text-align: center; font-size: 14px; color: #888; }
+.university-info { text-align: center; }
+.cover-body { text-align: center; width: 100%; margin: 2cm 0; }
+.research-intro { font-size: 20px; }
+.title-box { border: 2px solid var(--title-box-border); border-radius: 20px; padding: 20px 40px; margin: 20px auto; width: fit-content; }
+.details-section { display: flex; justify-content: space-between; width: 100%; margin-top: 3cm; text-align: right; }
+.info-column { width: 45%; }
+.info-column.left-align { text-align: left; }
+.cover-footer { text-align: center; width: 100%; }
+.cover-body { text-align: center; width: 100%; margin: 2cm 0; flex-grow: 1; }
+
+/* --- تنسيق ملاحظات الخط الإرشادية --- */
+.font-guide {
+    width: 100%;
+    font-size: 14px;
+    color: #7f8c8d;
+    font-style: italic;
+    text-align: right;
+    margin-bottom: 25px;
+    padding: 10px;
+    border: 1px dotted #bdc3c7;
+    border-radius: 5px;
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+
+/* --- تنسيق خاص لباقي الصفحات --- */
+.plan-list { margin-top: 20px; }
+.plan-list ul { margin-right: 40px; margin-top: 10px; }
+.references-list p { text-align: right; }
+.footnotes { border-top: 1px solid var(--border-color); margin-top: auto; padding-top: 20px; }
+.footnotes p { font-size: 14px; color: #333; line-height: 1.7; margin-bottom: 8px; }
+.page-number { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #888; font-size: 16px; font-family: sans-serif; }
+
+/* --- تصميم متجاوب للشاشات الصغيرة --- */
+@media (max-width: 1200px) {
+    .app-container { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; display: flex; justify-content: center; padding: 10px; z-index: 10; }
+    .sidebar h3 { display: none; }
+    .sidebar ul { display: flex; flex-wrap: wrap; justify-content: center; }
+    .sidebar ul li a { margin: 5px; }
+    .research-content { margin-right: 0; padding: 20px 10px; }
+    .page { width: 95%; min-height: auto; padding: 25px; margin-bottom: 20px; }
+    .cover-header { flex-direction: column; gap: 15px; }
+    .details-section { flex-direction: column; gap: 20px; align-items: center; }
+    .info-column { width: 100%; text-align: center !important; }
+}
+.references-note {
+    background-color: #f8f9fa;
+    border-right: 4px solid var(--title-box-border);
+    padding: 10px;
+    margin-bottom: 25px !important;
+    font-size: 16px !important;
+    border-radius: 4px;
+}
+.foreign-reference {
+    direction: ltr; /* لجعل النص الأجنبي يبدأ من اليسار */
+    text-align: left;
+}
+/* --- تنسيق صفحة حول القالب --- */
+/* --- تنسيق التذييل الرئيسي --- */
+.main-footer {
+    width: calc(100% - 280px); /* ليأخذ نفس عرض المحتوى */
+    margin-right: 280px; /* ليتجنب القائمة الجانبية */
+    padding: 30px;
+    text-align: center;
+    background-color: #ecf0f1;
+    border-top: 1px solid var(--border-color);
+    font-family: sans-serif;
+}
+.main-footer p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px !important;
+    line-height: 1.6;
+    text-align: center; /* للتأكيد على التوسيط */
+}
+.main-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+.main-footer a:hover {
+    text-decoration: underline;
+}
+.main-footer .copyright {
+    margin-top: 15px;
+}
+.main-footer .copyright p {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 4px !important; /* نضيف مسافة صغيرة بين السطرين */
+}
+
+/* --- تعديل التذييل في الشاشات الصغيرة --- */
+@media (max-width: 1200px) {
+    .main-footer {
+        width: 100%;
+        margin-right: 0;
+    }
+}
